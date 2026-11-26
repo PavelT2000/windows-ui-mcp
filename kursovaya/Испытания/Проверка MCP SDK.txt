@@ -1,0 +1,3 @@
+MCP connection and tools/list OK
+Unicode, Backspace and UI Automation button OK
+PNG and coordinate click OK at (309, 243)

@@ -1,0 +1,727 @@
+{
+  "base": [
+    {
+      "error": {
+        "code": -32700,
+        "message": "Invalid JSON."
+      },
+      "jsonrpc": "2.0"
+    },
+    {
+      "error": {
+        "code": -32600,
+        "message": "Invalid request ID."
+      },
+      "jsonrpc": "2.0"
+    },
+    {
+      "error": {
+        "code": -32000,
+        "message": "MCP initialization is incomplete."
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+    },
+    {
+      "id": "init",
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {}
+        },
+        "instructions": "Observe the foreground window before each action. Prefer UI Automation IDs; use PNG coordinates for custom controls.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "windows-ui-mcp",
+          "version": "0.1.0"
+        }
+      }
+    },
+    {
+      "error": {
+        "code": -32000,
+        "message": "MCP initialization is incomplete."
+      },
+      "id": 2,
+      "jsonrpc": "2.0"
+    },
+    {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "tools": [
+          {
+            "annotations": {
+              "readOnlyHint": true
+            },
+            "description": "Observe the foreground window. Returns UI Automation elements and by default a PNG. Take a new snapshot after each action.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "include_image": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "name": "snapshot"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Invoke a visible button by element ID, or click coordinates in the PNG from the same snapshot. Use exactly one addressing mode.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "x"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "y"
+                        ]
+                      }
+                    ]
+                  },
+                  "required": [
+                    "element_id"
+                  ]
+                },
+                {
+                  "not": {
+                    "required": [
+                      "element_id"
+                    ]
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ]
+                }
+              ],
+              "properties": {
+                "element_id": {
+                  "type": "string"
+                },
+                "snapshot_id": {
+                  "type": "string"
+                },
+                "x": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "y": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "snapshot_id"
+              ],
+              "type": "object"
+            },
+            "name": "click"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Type Unicode into the focused control of the window from the latest snapshot.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "snapshot_id": {
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 1024,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "snapshot_id",
+                "text"
+              ],
+              "type": "object"
+            },
+            "name": "type_text"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Press a named key in the window from the latest snapshot.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "enum": [
+                    "Enter",
+                    "Tab",
+                    "Escape",
+                    "Backspace",
+                    "Delete",
+                    "Left",
+                    "Right",
+                    "Up",
+                    "Down",
+                    "Ctrl+S",
+                    "Ctrl+W"
+                  ],
+                  "type": "string"
+                },
+                "snapshot_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "snapshot_id",
+                "key"
+              ],
+              "type": "object"
+            },
+            "name": "press_key"
+          }
+        ]
+      }
+    },
+    {
+      "error": {
+        "code": -32601,
+        "message": "Method not found."
+      },
+      "id": 4,
+      "jsonrpc": "2.0"
+    },
+    {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {}
+    },
+    {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"Choose either element_id or pixel coordinates.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "Choose either element_id or pixel coordinates."
+        }
+      }
+    },
+    {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"Unexpected argument: include_png\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "Unexpected argument: include_png"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"x must be a nonnegative pixel coordinate.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "x must be a nonnegative pixel coordinate."
+        }
+      }
+    },
+    {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"x must be a nonnegative pixel coordinate.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "x must be a nonnegative pixel coordinate."
+        }
+      }
+    },
+    {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"Stale or unknown snapshot. Take a new snapshot.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "Stale or unknown snapshot. Take a new snapshot."
+        }
+      }
+    },
+    {
+      "error": {
+        "code": -32602,
+        "message": "Unknown tool."
+      },
+      "id": 11,
+      "jsonrpc": "2.0"
+    },
+    {
+      "error": {
+        "code": -32602,
+        "message": "arguments must be an object."
+      },
+      "id": 12,
+      "jsonrpc": "2.0"
+    }
+  ],
+  "demo": [
+    {
+      "id": "init",
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {}
+        },
+        "instructions": "Observe the foreground window before each action. Prefer UI Automation IDs; use PNG coordinates for custom controls.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "windows-ui-mcp",
+          "version": "0.1.0"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "tools": [
+          {
+            "annotations": {
+              "readOnlyHint": true
+            },
+            "description": "Observe the foreground window. Returns UI Automation elements and by default a PNG. Take a new snapshot after each action.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "include_image": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "name": "snapshot"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Invoke a visible button by element ID, or click coordinates in the PNG from the same snapshot. Use exactly one addressing mode.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "x"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "y"
+                        ]
+                      }
+                    ]
+                  },
+                  "required": [
+                    "element_id"
+                  ]
+                },
+                {
+                  "not": {
+                    "required": [
+                      "element_id"
+                    ]
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ]
+                }
+              ],
+              "properties": {
+                "element_id": {
+                  "type": "string"
+                },
+                "snapshot_id": {
+                  "type": "string"
+                },
+                "x": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "y": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "snapshot_id"
+              ],
+              "type": "object"
+            },
+            "name": "click"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Type Unicode into the focused control of the window from the latest snapshot.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "snapshot_id": {
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 1024,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "snapshot_id",
+                "text"
+              ],
+              "type": "object"
+            },
+            "name": "type_text"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Press a named key in the window from the latest snapshot.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "enum": [
+                    "Enter",
+                    "Tab",
+                    "Escape",
+                    "Backspace",
+                    "Delete",
+                    "Left",
+                    "Right",
+                    "Up",
+                    "Down",
+                    "Ctrl+S",
+                    "Ctrl+W"
+                  ],
+                  "type": "string"
+                },
+                "snapshot_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "snapshot_id",
+                "key"
+              ],
+              "type": "object"
+            },
+            "name": "press_key"
+          },
+          {
+            "annotations": {
+              "destructiveHint": false,
+              "openWorldHint": false,
+              "readOnlyHint": false
+            },
+            "description": "Launch the isolated Windows MCP training window for this session.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "type": "object"
+            },
+            "name": "open_demo_window"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"Call open_demo_window first.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "Call open_demo_window first."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"This demo tool takes no arguments.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "This demo tool takes no arguments."
+        }
+      }
+    }
+  ],
+  "notepad": [
+    {
+      "id": "init",
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {}
+        },
+        "instructions": "Observe the foreground window before each action. Prefer UI Automation IDs; use PNG coordinates for custom controls.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "windows-ui-mcp",
+          "version": "0.1.0"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "tools": [
+          {
+            "annotations": {
+              "readOnlyHint": true
+            },
+            "description": "Observe the foreground window. Returns UI Automation elements and by default a PNG. Take a new snapshot after each action.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "include_image": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "name": "snapshot"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Invoke a visible button by element ID, or click coordinates in the PNG from the same snapshot. Use exactly one addressing mode.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "x"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "y"
+                        ]
+                      }
+                    ]
+                  },
+                  "required": [
+                    "element_id"
+                  ]
+                },
+                {
+                  "not": {
+                    "required": [
+                      "element_id"
+                    ]
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ]
+                }
+              ],
+              "properties": {
+                "element_id": {
+                  "type": "string"
+                },
+                "snapshot_id": {
+                  "type": "string"
+                },
+                "x": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "y": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "snapshot_id"
+              ],
+              "type": "object"
+            },
+            "name": "click"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Type Unicode into the focused control of the window from the latest snapshot.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "snapshot_id": {
+                  "type": "string"
+                },
+                "text": {
+                  "maxLength": 1024,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "snapshot_id",
+                "text"
+              ],
+              "type": "object"
+            },
+            "name": "type_text"
+          },
+          {
+            "annotations": {
+              "readOnlyHint": false
+            },
+            "description": "Press a named key in the window from the latest snapshot.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "enum": [
+                    "Enter",
+                    "Tab",
+                    "Escape",
+                    "Backspace",
+                    "Delete",
+                    "Left",
+                    "Right",
+                    "Up",
+                    "Down",
+                    "Ctrl+S",
+                    "Ctrl+W"
+                  ],
+                  "type": "string"
+                },
+                "snapshot_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "snapshot_id",
+                "key"
+              ],
+              "type": "object"
+            },
+            "name": "press_key"
+          },
+          {
+            "description": "Create a new empty test document, open it in Windows Notepad, and activate it.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "type": "object"
+            },
+            "name": "open_notepad_demo"
+          },
+          {
+            "description": "After saving and closing the test document, rename it to BAT and run the exact fixed echo demo. Returns captured output.",
+            "inputSchema": {
+              "additionalProperties": false,
+              "type": "object"
+            },
+            "name": "rename_and_run_demo"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"message\":\"Save and close the demo document first.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "structuredContent": {
+          "message": "Save and close the demo document first."
+        }
+      }
+    }
+  ],
+  "fallback": [
+    {
+      "id": "init",
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {}
+        },
+        "instructions": "Observe the foreground window before each action. Prefer UI Automation IDs; use PNG coordinates for custom controls.",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "windows-ui-mcp",
+          "version": "0.1.0"
+        }
+      }
+    }
+  ]
+}
